@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.crimson-glow {
+  color: #f41830;
+  text-shadow:
+    0 0 16px rgba(244, 24, 48, 0.78),
+    0 0 40px rgba(220, 20, 44, 0.45),
+    0 0 85px rgba(159, 18, 57, 0.32);
+}
+
+.ice-soft-glow {
+  color: #93c5fd;
+  text-shadow: 0 0 14px rgba(147, 197, 253, 0.3);
+}
+
+.acid-soft-glow {
+  color: #a3e635;
+  text-shadow: 0 0 14px rgba(163, 230, 53, 0.25);
+}
+
+.darkweb-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.scanline-overlay {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+@keyframes subtleFlicker {
+  0%, 96%, 100% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0.86;
+  }
+  98% {
+    opacity: 1;
+  }
+  99% {
+    opacity: 0.92;
+  }
+}
+
+.animate-subtle-flicker {
+  animation: subtleFlicker 7s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-subtle-flicker {
+    animation: none;
+  }
+}
